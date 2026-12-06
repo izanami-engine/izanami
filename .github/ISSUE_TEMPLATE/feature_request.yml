@@ -1,0 +1,16 @@
+name: An idea or something missing
+description: A feature, a workflow that takes too long, a guide you looked for
+labels: ["idea"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What you would like
+      description: What you wanted to do and what stood in the way
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What it is for
+      description: The game or the tool you are making, if you like to say

@@ -1,0 +1,16 @@
+﻿Izanami Engine SDK alpha-1 - alpha terms
+
+1. You may download this SDK free of charge and install it on the machines
+   you develop on.
+2. You may make games with it and distribute the games you make, including
+   the engine runtime (izanami_engine.dll, the player executable, plugins and
+   shaders) inside them, without limit and without a fee.
+3. You may not redistribute the SDK itself - the editor, the headers, the
+   import libraries, the tools - other than by pointing to its official
+   download, and you may not remove or alter its identity (EngineSDK.json,
+   the build revision the binaries carry).
+4. The alpha is provided as is, without warranty. Formats, APIs and tools
+   change between alpha releases; the release notes name what changed.
+5. The editor of an alpha release is dated: it stops starting after the
+   expiry printed in its title bar and in EngineSDK.json. Games you shipped
+   are not affected. Download the next release to continue.
