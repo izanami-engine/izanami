@@ -1,16 +1,16 @@
-name: An idea or something missing
-description: A feature, a workflow that takes too long, a guide you looked for
+name: Feature request
+description: An idea, a missing feature, or something that takes too long
 labels: ["idea"]
 body:
   - type: textarea
     id: what
     attributes:
-      label: What you would like
-      description: What you wanted to do and what stood in the way
+      label: What would you like?
+      description: What were you trying to do, and what got in the way?
     validations:
       required: true
   - type: textarea
     id: why
     attributes:
-      label: What it is for
-      description: The game or the tool you are making, if you like to say
+      label: What's it for?
+      description: The game or tool you're making (optional)

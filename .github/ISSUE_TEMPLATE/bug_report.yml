@@ -1,33 +1,33 @@
-name: Something does not work
-description: A crash, a freeze, a wrong result, an error message
+name: Bug report
+description: Crashes, freezes, errors or something that doesn't work
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for trying the alpha. In the editor, **Help > Report a Problem** writes a zip with your system
-        details and the editor's log (your user folder, user name and computer name replaced) - attach it below.
+        Thanks for trying the alpha! In the editor, use **Help > Report a Problem** to save a zip with your system
+        info and logs (your username, user folder and PC name are removed), then attach it below.
   - type: input
     id: version
     attributes:
       label: Version
-      description: The alpha you use (the name of the zip you unpacked)
+      description: Which alpha are you using? (the name of the zip)
       placeholder: alpha-1
     validations:
       required: true
   - type: textarea
     id: what
     attributes:
-      label: What happened
-      description: What you did, what happened, and what you expected instead
+      label: What happened?
+      description: What did you do, what happened, and what did you expect?
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Steps to see it again
+      label: Steps to reproduce
       placeholder: |
-        1. Make a First-person project made with Blueprints & Lua
+        1. Create a First-person project (Blueprints & Lua)
         2. Press Play
         3. ...
   - type: textarea

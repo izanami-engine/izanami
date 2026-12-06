@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Izanami Engine - Engine Atlas</title>
+<meta name="description" content="How the Izanami Engine is built: its layers, game code three ways, one frame, multiplayer and the way from a project to a packaged game.">
+<style>
+:root{--bg:#0e1217;--panel:#151b22;--line:#2b3540;--text:#eef2f5;--soft:#b9c4cf;--mute:#8a97a5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:40px 5vw 56px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:5px;color:#ff7a45}
+.tag{font:13px/1.4 Consolas,"Cascadia Mono",monospace;color:var(--mute)}
+h1{font-size:clamp(30px,4.4vw,56px);line-height:1.08;letter-spacing:-.03em;margin:34px 0 12px}
+.intro{color:var(--soft);max-width:78ch;margin:0}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 22px}
+nav button{font:inherit;font-size:15px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer}
+nav button:hover{border-color:#5c6b7a}
+nav button[aria-pressed=true]{background:#eef2f5;color:#10151b;border-color:#eef2f5}
+.flow{display:flex;align-items:stretch;gap:6px;padding:26px 18px;border:1px solid var(--line);border-radius:18px;
+  background:radial-gradient(#2a333d 1px,transparent 1.3px) 0 0/20px 20px,var(--panel)}
+.step{flex:1;min-width:0;text-align:left;font:inherit;color:inherit;cursor:pointer;background:#1b222b;border:1px solid #333e4a;
+  border-top:3px solid var(--c);border-radius:12px;padding:14px 12px;display:flex;flex-direction:column;gap:6px}
+.step:hover{border-color:#6b7a8a;border-top-color:var(--c)}
+.step[aria-pressed=true]{background:#232d38;outline:2px solid var(--c);outline-offset:1px}
+.kind{font:12px/1.2 Consolas,"Cascadia Mono",monospace;letter-spacing:1px;text-transform:uppercase;color:var(--c)}
+.step strong{font-size:18px;line-height:1.2}
+.step span{font-size:14px;color:var(--soft)}
+.arrow{align-self:center;color:#7d8b99;font-size:20px;flex:0 0 auto}
+article{display:grid;grid-template-columns:1.55fr 1fr;gap:32px;padding:26px 4px 6px}
+article h2{margin:0 0 8px;font-size:26px;color:var(--c)}
+article p{margin:0;color:var(--soft);max-width:70ch}
+aside{border-left:1px solid var(--line);padding-left:24px}
+aside .kind{color:var(--mute);display:block;margin-bottom:8px}
+code{display:block;font:13px/1.5 Consolas,"Cascadia Mono",monospace;color:#dfe7ee;background:#1a2129;border:1px solid #2c3641;
+  border-radius:8px;padding:6px 10px;margin:6px 0;overflow-wrap:anywhere}
+.none{font-size:14px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px;color:var(--mute);font-size:13px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font:13px/1.5 Consolas,"Cascadia Mono",monospace;color:var(--mute)}
+footer a{color:#9fc7ff}
+@media (max-width:960px){
+  .flow{flex-direction:column;padding:16px}
+  .arrow{transform:rotate(90deg);line-height:1}
+  article{grid-template-columns:1fr}
+  aside{border:0;padding:0}
+}
+</style>
+</head>
+<body>
+<main>
+  <header><span class="brand">IZANAMI</span><span class="tag">ENGINE ATLAS · alpha-1</span></header>
+  <h1 id="title"></h1>
+  <p class="intro" id="intro"></p>
+  <nav aria-label="Views"></nav>
+  <section class="flow" aria-label="Stations"></section>
+  <article aria-live="polite"></article>
+  <div class="legend" id="legend"></div>
+  <footer>
+    <span>The engine source isn't public - file references point to headers and docs in the SDK download.</span>
+    <a href="https://github.com/izanami-engine/izanami">github.com/izanami-engine/izanami</a>
+  </footer>
+</main>
+<script>
+const colors = {
+  Editor: '#c7a8ff', Program: '#a9b6ff', Game: '#ffc27a', Engine: '#7fe6c3',
+  Graphics: '#7fc6ff', Server: '#ff9f93', Client: '#a6e88f', Tools: '#f0d36b'
+};
+// [label, title, intro, [[kind, name, hint, detail, refs]]] - refs: SDK paths, "|"-separated
+const views = [
+['The big picture', 'How the engine is built',
+ 'From the editor down to the graphics card. Click a box to see what it does and which SDK files to look at.',
+ [
+  ['Editor', 'Editor', 'Where you build the game',
+   'izanami.exe is the editor: levels with a Hierarchy and an Inspector, a Content Browser for importing assets, Play and Simulate, plus editors for materials, VFX, animation, UI, Blueprints, terrain and water. The UI uses Dear ImGui and runs on the engine\'s own renderer.',
+   'out/release/izanami.exe|docs/GETTING_STARTED.md'],
+  ['Program', 'Programs', 'Editor, player, server',
+   'Three programs run on the same engine: the editor, the player that packaged games use, and a dedicated server. They handle the window, input, the main loop and loading your game module. The engine itself is one DLL, izanami_engine.dll.',
+   'out/release/izanami.exe|out/release/izanami_client.exe|out/release/izanami_engine.dll'],
+  ['Game', 'Your game', 'Content, logic, plugins',
+   'A project is a folder with your content and levels. C++ code is optional and lives in a game module named after the project. Blueprints and Lua don\'t need a compiler. Plugins add ready-made gameplay features: health, tags, abilities, inventory and progression.',
+   'engine/framework/GameModuleMain.h|engine/core/GameApi.h'],
+  ['Engine', 'World', 'Actors and components',
+   'A level is a World full of actors. Each actor is built from components: transform, meshes, movement, physics, scripts, audio and so on. One reflection system knows every property, so the Inspector, saving, Blueprints, Lua and networking all work with the same data.',
+   'engine/scene/World.h|engine/scene/Actor.h|engine/scene/Component.h|engine/reflection/TypeRegistry.h'],
+  ['Engine', 'Systems', 'Everything a game needs',
+   'Physics (Jolt), character movement, animation, audio, AI with navigation (Recast/Detour) and behavior trees, networking (ENet), CPU and GPU particles, UI, terrain, water and ocean, input actions, saving and localization.',
+   'engine/physics/PhysicsWorld.h|engine/net/NetSystem.h|engine/input/InputActions.h|engine/scene/components/'],
+  ['Graphics', 'Renderer', 'Vulkan and Direct3D 12',
+   'One renderer with two backends, Vulkan and Direct3D 12, behind a thin hardware layer. Shaders are compiled with DXC to DXIL and SPIR-V, and every material you build in the node editor becomes its own generated shader.',
+   'engine/scene/components/MeshComponent.h']
+ ]],
+['Game code, three ways', 'Blueprints, Lua and C++',
+ 'Use one, or mix all three. They all end up as actors and components in the same World.',
+ [
+  ['Game', 'Blueprints', 'Visual scripting',
+   'Build classes, components and their logic as node graphs. Saving compiles the Blueprint and updates every placed instance, and Play runs what you saved. Nothing extra to install.',
+   'engine/scene/components/BlueprintComponent.h'],
+  ['Game', 'Lua', 'Scripts on actors',
+   'Attach a script to an actor and handle BeginPlay, Tick, FixedTick and events like triggers, collisions, damage, animation and UI. VS Code gets autocomplete from definitions the editor puts into every project, and scripts reload when you save them.',
+   'engine/scene/components/ScriptComponent.h|docs/lua_api.md'],
+  ['Game', 'C++', 'Game modules',
+   'Write actors and components as C++ classes against the SDK headers. The editor compiles your module (Build > Compile Game Code) and hot-reloads it while it\'s running. If a module was built for a different engine version, the editor won\'t load it and tells you why.',
+   'engine/framework/GameModuleMain.h|engine/core/GameApi.h|engine/scene/Actor.h'],
+  ['Engine', 'Reflection', 'Declare a property once',
+   'Declare a property once, with its unit, range and tooltip. The Inspector shows it, scenes and prefabs save it, Blueprints and Lua can read and write it, and multiplayer can replicate it. Shipping builds look up types and properties by ID.',
+   'engine/reflection/TypeRegistry.h|engine/reflection/PropertyTypes.h'],
+  ['Engine', 'World', 'Where it all comes together',
+   'Actors made any of the three ways live in the same level. A Blueprint character can use a C++ component, a Lua script can go on any actor, and the game mode decides who plays.',
+   'engine/scene/World.h|engine/scene/GameFramework.h']
+ ]],
+['One frame', 'What happens every frame',
+ 'The program runs this loop for every frame. Gameplay runs at a fixed step rate, so it plays the same at 30 or 240 FPS.',
+ [
+  ['Program', 'Input', 'Keys become actions',
+   'Keyboard, mouse and gamepad input is mapped to the project\'s input actions, like Fire, Jump or MoveForward. Game code reads actions instead of keys, so players can rebind everything.',
+   'engine/input/InputActions.h|engine/platform/Input.h'],
+  ['Engine', 'Fixed steps', '0 to n per frame',
+   'Gameplay, character movement, physics and networking run in fixed steps. Each frame runs however many steps are due. Slow motion and pausing change that number.',
+   'engine/scene/components/CharacterMovement.h|engine/physics/PhysicsWorld.h'],
+  ['Engine', 'Tick', 'Once per frame',
+   'Animation, cameras and effects update once per frame. Everything you see is interpolated between the last two simulation steps, so movement looks smooth at any frame rate.',
+   'engine/scene/components/SkeletalAnimationComponent.h|engine/scene/components/VfxComponent.h'],
+  ['Graphics', 'Frame data', 'What\'s visible',
+   'Meshes, materials, lights, particles and the HUD for this frame get collected and handed to the render thread, while the main thread moves on to the next frame.',
+   ''],
+  ['Graphics', 'Render graph', 'The passes',
+   'The render graph lists the frame\'s passes and what each one reads and writes: GPU culling (frustum and occlusion), shadows, the opaque scene, transparency, effects and post-processing with temporal upscaling.',
+   ''],
+  ['Graphics', 'Backend', 'Vulkan or Direct3D 12',
+   'The backend records the passes for the GPU and presents the image. Frame generation can insert extra frames in between.',
+   '']
+ ]],
+['Multiplayer', 'Server and clients',
+ 'In a multiplayer game the server runs the rules. Clients show the world and send their input.',
+ [
+  ['Server', 'Server', 'Runs the game',
+   'The server simulates the world and makes the calls: it spawns the players\' pawns, runs the game rules and decides what happens.',
+   'engine/net/NetSystem.h'],
+  ['Server', 'Snapshots', 'State, every network step',
+   'Every network step the server sends each client snapshots of the replicated actors, encoded against what that client already has.',
+   'engine/net/NetSystem.h'],
+  ['Engine', 'Transport', 'ENet over UDP',
+   'ENet carries the messages: reliable ones for things that must arrive, unreliable ones for state that\'s about to be replaced anyway.',
+   ''],
+  ['Client', 'Client', 'Smooth and responsive',
+   'Clients show other players slightly in the past, between two snapshots, so they move smoothly. Your own pawn is predicted locally so input feels instant, and the server corrects it when needed.',
+   'engine/scene/components/CharacterMovement.h'],
+  ['Engine', 'Replication', 'What gets sent',
+   'Actors replicate through their NetComponent: position, rotation, velocity, crouching, animation triggers and any properties your game marks for networking.',
+   'engine/scene/components/NetComponent.h']
+ ]],
+['Project to player', 'From template to finished game',
+ 'How a game gets from the Project Browser to a folder you can hand to players.',
+ [
+  ['Editor', 'Project', 'Pick a template',
+   'Create a project from a template - Blank or First-person, each as Blueprints & Lua or C++ - or open one you already have.',
+   'docs/GETTING_STARTED.md'],
+  ['Editor', 'Build it', 'Levels and assets',
+   'Place actors in your levels and import assets from glTF, PNG, EXR, DDS, WAV and OGG. Materials, effects and animations have their own editors.',
+   'docs/GETTING_STARTED.md'],
+  ['Editor', 'Play', 'Test right away',
+   'Play runs the level inside the editor with your game mode, and Simulate runs it without a player. If something goes wrong, Help > Report a Problem bundles the logs and any crash report into one zip.',
+   ''],
+  ['Tools', 'Cook', 'Assets for the runtime',
+   'Cooking converts your assets into the formats the player loads, and collects everything your levels use, including the shaders their materials need.',
+   ''],
+  ['Tools', 'Package', 'Ready for players',
+   'Build > Package Project creates a folder that runs without the editor: the player with your game\'s name, the engine and the cooked content - no source code. Blueprints & Lua games don\'t even need a compiler to package.',
+   'docs/GETTING_STARTED.md']
+ ]]
+];
+
+const $ = s => document.querySelector(s);
+function esc(text) { return text.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function show(view, station) {
+  station = station || 0;
+  const [, title, intro, steps] = views[view];
+  $('#title').textContent = title;
+  $('#intro').textContent = intro;
+  $('nav').innerHTML = views.map(([label], i) =>
+    `<button aria-pressed="${i === view}" onclick="show(${i})">${esc(label)}</button>`).join('');
+  $('.flow').innerHTML = steps.map(([kind, name, hint], i) =>
+    `<button class="step" style="--c:${colors[kind]}" aria-pressed="${i === station}" onclick="show(${view},${i})">` +
+    `<span class="kind">${esc(kind)}</span><strong>${esc(name)}</strong><span>${esc(hint)}</span></button>`
+  ).join('<div class="arrow" aria-hidden="true">&rarr;</div>');
+  const [kind, name, , detail, refs] = steps[station];
+  const list = refs ? refs.split('|').map(r => `<code>${esc(r)}</code>`).join('')
+                    : '<span class="none">Part of the engine DLL, no public header.</span>';
+  $('article').innerHTML = `<div style="--c:${colors[kind]}"><h2>${esc(name)}</h2><p>${esc(detail)}</p></div>` +
+    `<aside><span class="kind">In the SDK</span>${list}</aside>`;
+  history.replaceState(null, '', `#${view}-${station}`);
+}
+$('#legend').innerHTML = Object.entries(colors).map(([k, c]) => `<span style="--c:${c}"><i></i>${k}</span>`).join('');
+const start = (location.hash.match(/^#(\d+)-(\d+)$/) || []).slice(1).map(Number);
+show(start.length && views[start[0]] ? start[0] : 0, start.length && views[start[0]] && views[start[0]][3][start[1]] ? start[1] : 0);
+</script>
+</body>
+</html>

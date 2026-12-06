@@ -1,51 +1,60 @@
-# Izanami Engine - alpha-1
+# Izanami Engine alpha-1
 
-An object-oriented game engine and editor for Windows: a level editor with Play in the editor, Blueprints and Lua for
-game logic without compiling, C++ game modules for everything else, Vulkan and Direct3D 12, and packaged games that
-run on their own.
+A game engine and editor for Windows. Build levels in the editor, write game logic with Blueprints, Lua or C++,
+render with Vulkan or Direct3D 12, and package standalone games.
 
-This is an **alpha**. It is for trying the engine out and telling us what breaks or is missing - not yet for
-shipping a game you depend on. Its editor stops starting after **6 March 2027**; a newer alpha replaces it before then.
-Games you package with it keep running.
+> **This is an alpha.** It's for trying things out and telling us what breaks. The editor stops working after
+> **6 March 2027** - a new alpha will be out before then. Games you package keep working.
 
 ## Download
 
-**IzanamiSDK-alpha-1.zip** from the release page of this repository (139 MB).
+Get **IzanamiSDK-alpha-1.zip** (139 MB) from the [Releases](https://github.com/izanami-engine/izanami/releases) page.
 
 SHA-256: `e8f862395db7f1014957b830bc77132847f189b7e57432fa040ecca700e48098`
 
-Unpack it anywhere (a path with spaces is fine) and start `out\release\izanami.exe`.
+Unzip it anywhere and run `out\release\izanami.exe`.
 
-## What you need
+## Requirements
 
-- Windows 10 or 11, 64-bit
-- A graphics card with Vulkan 1.3 or Direct3D 12
-- For C++ game code only: Visual Studio 2026 (the Community edition is free) or its Build Tools, with the
-  "Desktop development with C++" workload - the editor finds them and builds your code itself. Blueprints and Lua
-  need nothing else.
+- Windows 10 or 11 (64-bit)
+- A GPU with Vulkan 1.3 or Direct3D 12
+- Only for C++: Visual Studio 2026 (Community is free) or the Build Tools, with "Desktop development with C++".
+  The editor finds it and compiles your code for you. Blueprints and Lua need nothing extra.
 
-## First steps
+## Getting started
 
-The editor opens the Project Browser: make a project from a template - Blank or First-person, each made with
-Blueprints & Lua or with C++ - and press Play. **Help > Getting Started** walks through the first steps with each.
+The editor opens with the Project Browser. Pick a template - Blank or First-person, each as a Blueprints & Lua or a
+C++ version - and hit Play. **Help > Getting Started** walks you through the rest.
 
-- [Getting Started](docs/GETTING_STARTED.md): installing, a project from a template, Blueprints, Lua, C++,
-  packaging a game, the limits of this alpha
-- [Lua API reference](docs/lua_api.md): every function a script can call
-- The SDK carries the Cinder sample (`samples/Cinder`), a small multiplayer shooter made with C++ and Blueprints
+- [Getting Started](docs/GETTING_STARTED.md) - setup, templates, Blueprints, Lua, C++ and packaging
+- [Lua API reference](docs/lua_api.md)
+- `samples/Cinder` in the download - a small multiplayer shooter made with C++ and Blueprints
 
-## Telling us what went wrong
+## How it's built
 
-In the editor: **Help > Report a Problem** writes one zip with your computer's system details and the editor's log,
-crash and freeze reports included - your user folder, user name and computer name replaced. Nothing is sent
-anywhere. Open an issue here (https://github.com/izanami-engine/izanami/issues) with what you did, what happened and what you expected, and
-attach that zip. After a crash the editor offers it by itself the next time it starts.
+```mermaid
+flowchart TD
+    Editor["Editor"] --> Programs["Programs: editor, player, dedicated server"]
+    Programs --> Game["Your game: Blueprints, Lua, C++ module, plugins"]
+    Game --> World["World: actors and components"]
+    World --> Systems["Systems: physics, animation, audio, AI, networking, VFX, UI, terrain, water"]
+    Systems --> Renderer["Renderer: Vulkan and Direct3D 12"]
+```
 
-Ideas and missing features are welcome as issues too.
+Want the details? The [Engine Atlas](https://izanami-engine.github.io/izanami/atlas/) walks through the engine's layers, game code, a single frame,
+multiplayer, and how a project becomes a packaged game.
 
-## Licence
+## Found a bug?
 
-The terms of Izanami Engine alpha-1 are in [LICENSE-ALPHA.txt](LICENSE-ALPHA.txt). The engine's sources are not
-part of this release: it holds the engine's headers, its prebuilt programs and libraries, the templates and the
-sample as source. The components of others it contains, and their licences, are listed in
-[THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+In the editor, use **Help > Report a Problem**. It saves a zip with your system info and the editor log, including
+crash reports. Your username, user folder and PC name are removed, and nothing gets uploaded. Then
+[open an issue](https://github.com/izanami-engine/izanami/issues), tell us what happened and attach the zip. If the editor crashes, it offers
+this the next time you start it.
+
+Ideas and feature requests are welcome too.
+
+## License
+
+See [LICENSE-ALPHA.txt](LICENSE-ALPHA.txt). The download contains the engine's headers and prebuilt binaries, plus
+the templates and the sample as source - the engine's source code isn't included. Third-party components and their
+licenses are listed in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
