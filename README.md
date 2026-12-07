@@ -63,7 +63,7 @@ The Blueprint editor with the first-person template's weapon, and the material e
 Block & Bonk, a block-building game we're making with Izanami in C++. Its source code will come out as a sample:
 
 <p>
-  <img src="docs/images/blockandbonk-world.jpg" width="49%" alt="Block & Bonk: a river winds between terraced hills and a forest">
+  <img src="docs/images/blockandbonk-castle.jpg" width="49%" alt="Block & Bonk: a castle with flags above a village, a river and a bridge, built in the game">
   <img src="docs/images/blockandbonk-mountains.jpg" width="49%" alt="Block & Bonk: a player in front of snowy mountains and a lake">
 </p>
 
