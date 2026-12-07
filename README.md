@@ -3,6 +3,8 @@
 A game engine and editor for Windows. Build levels in the editor, write game logic with Blueprints, Lua or C++,
 render with Vulkan or Direct3D 12, and package standalone games.
 
+![A gate to a dusk world opens in a stone arch - an effect made with Izanami](docs/images/vfx-telekinesis-gate.jpg)
+
 > **This is an alpha.** It's for trying things out and telling us what breaks. The editor stops working after
 > **6 March 2027** - a new alpha will be out before then. Games you package keep working.
 
@@ -29,6 +31,30 @@ C++ version - and hit Play. **Help > Getting Started** walks you through the res
 - [Getting Started](docs/GETTING_STARTED.md) - setup, templates, Blueprints, Lua, C++ and packaging
 - [Lua API reference](docs/lua_api.md)
 - `samples/Cinder` in the download - a small multiplayer shooter made with C++ and Blueprints
+
+## Screenshots
+
+The editor with a scene open, and the Blueprint editor with the first-person template's weapon:
+
+<p>
+  <img src="docs/images/editor-scene.jpg" width="49%" alt="The editor with a scene open: the hierarchy, the viewport, the inspector and the content browser">
+  <img src="docs/images/editor-blueprint.jpg" width="49%" alt="The Blueprint editor with the first-person template's weapon">
+</p>
+
+Effects made with the engine, from a test level - a hall with one effect per bay (it isn't part of the download):
+
+![The test level: a long hall with an effect in every bay](docs/images/vfx-hall.jpg)
+
+<p>
+  <img src="docs/images/vfx-explosion.jpg" width="49%" alt="A volumetric explosion">
+  <img src="docs/images/vfx-fire-tornado.jpg" width="49%" alt="A fire tornado">
+  <img src="docs/images/vfx-magic.jpg" width="49%" alt="A magic circle fires a bolt at a stone">
+  <img src="docs/images/vfx-chain-lightning.jpg" width="49%" alt="Chain lightning jumps between metal targets">
+  <img src="docs/images/vfx-hologram.jpg" width="49%" alt="A hologram of a planet">
+  <img src="docs/images/vfx-healing.jpg" width="49%" alt="Vines and flowers grow over a wounded figure and heal it">
+  <img src="docs/images/vfx-rain.jpg" width="49%" alt="Rain on a fountain and a stone floor">
+  <img src="docs/images/vfx-rift.jpg" width="49%" alt="A glowing rift tears open in the air">
+</p>
 
 ## How it's built
 
