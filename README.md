@@ -1,12 +1,31 @@
 # Izanami Engine alpha-1
 
-A game engine and editor for Windows. Build levels in the editor, write game logic with Blueprints, Lua or C++,
-render with Vulkan or Direct3D 12, and package standalone games.
+A lightweight 3D game engine for Windows. Make games with Blueprints, Lua and C++ in one editor, with Vulkan and
+Direct3D 12 rendering and multiplayer built in - all in a 139 MB download.
 
-![A gate to a dusk world opens in a stone arch - an effect made with Izanami](docs/images/vfx-telekinesis-gate.jpg)
+![The editor with a scene open: a glowing portal between stone arches, with the hierarchy, the inspector and the content browser around it](docs/images/editor-scene.jpg)
+
+<p align="center">
+  <a href="https://github.com/izanami-engine/izanami/releases"><b>Download alpha-1</b></a> ·
+  <a href="docs/GETTING_STARTED.md">Getting Started</a> ·
+  <a href="https://izanami-engine.github.io/izanami/atlas/">Engine Atlas</a> ·
+  <a href="#found-a-bug">Report a bug</a>
+</p>
 
 > **This is an alpha.** It's for trying things out and telling us what breaks. The editor stops working after
 > **6 March 2027** - a new alpha will be out before then. Games you package keep working.
+
+## Why Izanami?
+
+- **Blueprints, Lua and C++ in the same project.** Pick what fits and mix them. Blueprints compile when you save, Lua
+  gets autocomplete in VS Code, and the editor builds and hot-reloads your C++ game module.
+- **One editor for all of it.** Levels, Blueprints, materials, VFX, animation (state machines, blend spaces,
+  retargeting), UI, terrain, water and ocean.
+- **Multiplayer from the start.** Replication and RPCs, and a listen server in the editor: press **MP** and a second
+  player joins in its own window. There's a dedicated server build too - it comes into the download in a later alpha.
+- **Vulkan and Direct3D 12,** with temporal upscaling and frame generation.
+- **Games that run on their own.** Build > Package Project makes a standalone game.
+- **Unzip and run.** No installer, no account.
 
 ## Download
 
@@ -34,37 +53,52 @@ C++ version - and hit Play. **Help > Getting Started** walks you through the res
 
 ## Screenshots
 
-The editor with a scene open, and the Blueprint editor with the first-person template's weapon:
+The Blueprint editor with the first-person template's weapon, and the material editor with a live preview:
 
 <p>
-  <img src="docs/images/editor-scene.jpg" width="49%" alt="The editor with a scene open: the hierarchy, the viewport, the inspector and the content browser">
   <img src="docs/images/editor-blueprint.jpg" width="49%" alt="The Blueprint editor with the first-person template's weapon">
+  <img src="docs/images/editor-material.jpg" width="49%" alt="The material editor: a lava rock material's node graph and its preview on a sphere">
 </p>
 
-Effects made with the engine, from a test level - a hall with one effect per bay (it isn't part of the download):
-
-![The test level: a long hall with an effect in every bay](docs/images/vfx-hall.jpg)
+Block & Bonk, a block-building game we're making with Izanami in C++. Its source code will come out as a sample:
 
 <p>
-  <img src="docs/images/vfx-explosion.jpg" width="49%" alt="A volumetric explosion">
-  <img src="docs/images/vfx-fire-tornado.jpg" width="49%" alt="A fire tornado">
-  <img src="docs/images/vfx-magic.jpg" width="49%" alt="A magic circle fires a bolt at a stone">
-  <img src="docs/images/vfx-chain-lightning.jpg" width="49%" alt="Chain lightning jumps between metal targets">
+  <img src="docs/images/blockandbonk-world.jpg" width="49%" alt="Block & Bonk: a river winds between terraced hills and a forest">
+  <img src="docs/images/blockandbonk-mountains.jpg" width="49%" alt="Block & Bonk: a player in front of snowy mountains and a lake">
+</p>
+
+Effects made with the engine, from a test level (it isn't part of the download):
+
+<p>
   <img src="docs/images/vfx-hologram.jpg" width="49%" alt="A hologram of a planet">
-  <img src="docs/images/vfx-healing.jpg" width="49%" alt="Vines and flowers grow over a wounded figure and heal it">
-  <img src="docs/images/vfx-rain.jpg" width="49%" alt="Rain on a fountain and a stone floor">
-  <img src="docs/images/vfx-rift.jpg" width="49%" alt="A glowing rift tears open in the air">
+  <img src="docs/images/vfx-fire-tornado.jpg" width="49%" alt="A fire tornado">
+  <img src="docs/images/vfx-explosion.jpg" width="49%" alt="A volumetric explosion">
+  <img src="docs/images/vfx-magic.jpg" width="49%" alt="A magic circle fires a bolt at a stone">
 </p>
 
 ## How it's built
 
 ```mermaid
-flowchart TD
-    Editor["Editor"] --> Programs["Programs: editor, player, dedicated server"]
-    Programs --> Game["Your game: Blueprints, Lua, C++ module, plugins"]
-    Game --> World["World: actors and components"]
-    World --> Systems["Systems: physics, animation, audio, AI, networking, VFX, UI, terrain, water"]
-    Systems --> Renderer["Renderer: Vulkan and Direct3D 12"]
+flowchart TB
+    subgraph programs["Three programs on one engine"]
+        direction LR
+        editor["Editor"]
+        player["Player<br>your packaged game"]
+        server["Dedicated server"]
+    end
+    subgraph game["Your game"]
+        direction LR
+        blueprints["Blueprints"]
+        lua["Lua"]
+        cpp["C++ module"]
+        plugins["Plugins"]
+    end
+    programs -->|load| game
+    game -->|actors and components| world["World"]
+    world --> systems["Systems<br>physics, animation, audio, AI, networking,<br>VFX, UI, terrain, water"]
+    world --> renderer["Renderer"]
+    renderer --> vulkan["Vulkan"]
+    renderer --> d3d12["Direct3D 12"]
 ```
 
 Want the details? The [Engine Atlas](https://izanami-engine.github.io/izanami/atlas/) walks through the engine's layers, game code, a single frame,
