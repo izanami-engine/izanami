@@ -80,25 +80,15 @@ Effects made with the engine, from a test level (it isn't part of the download):
 
 ```mermaid
 flowchart TB
-    subgraph programs["Three programs on one engine"]
-        direction LR
-        editor["Editor"]
-        player["Player<br>your packaged game"]
-        server["Dedicated server"]
-    end
-    subgraph game["Your game"]
-        direction LR
-        blueprints["Blueprints"]
-        lua["Lua"]
-        cpp["C++ module"]
-        plugins["Plugins"]
-    end
-    programs -->|load| game
-    game -->|actors and components| world["World"]
-    world --> systems["Systems<br>physics, animation, audio, AI, networking,<br>VFX, UI, terrain, water"]
+    editor["Editor"] --> engine
+    player["Player<br>packaged games"] --> engine
+    server["Dedicated server"] --> engine
+    engine["Engine<br>one DLL"] -->|loads| game["Your game"]
+    game --> blueprints["Blueprints"] & lua["Lua"] & cpp["C++ module"] & plugins["Plugins"]
+    blueprints & lua & cpp & plugins --> world["World<br>actors and components"]
+    world --> systems["Systems<br>physics, AI, UI<br>animation, audio<br>networking, VFX<br>terrain, water"]
     world --> renderer["Renderer"]
-    renderer --> vulkan["Vulkan"]
-    renderer --> d3d12["Direct3D 12"]
+    renderer --> vulkan["Vulkan"] & d3d12["Direct3D 12"]
 ```
 
 Want the details? The [Engine Atlas](https://izanami-engine.github.io/izanami/atlas/) walks through the engine's layers, game code, a single frame,
