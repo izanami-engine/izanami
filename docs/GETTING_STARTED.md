@@ -89,7 +89,8 @@ With a **First-person** project made as *C++*:
 After editing C++ files, **Build > Compile Game Code** (Ctrl+Alt+B) compiles and reloads. Compiler errors appear
 in the Build Output; click one to open the file. The project folder opens in Visual Studio (*Open a local
 folder*) or VS Code (`<Name>.code-workspace`). From a terminal, in the SDK folder:
-`.\build.ps1 -Config release -Target game -Project "D:\Games\MyGame\MyGame.izanamiproject"`.
+`.\build.ps1 -Config release -Target game -Project "D:\Games\MyGame\MyGame.izanamiproject"`. Code that several
+projects share goes into a plugin: `docs\PLUGINS.html`.
 
 ## Where things are
 

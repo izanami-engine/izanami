@@ -1,4 +1,4 @@
-﻿Izanami Engine SDK alpha-1 - alpha terms
+﻿Izanami Engine SDK alpha-2 - alpha terms
 
 1. You may download this SDK free of charge and install it on the machines
    you develop on.

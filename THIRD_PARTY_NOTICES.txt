@@ -1,4 +1,4 @@
-﻿Izanami Engine SDK alpha-1 - third-party notices
+﻿Izanami Engine SDK alpha-2 - third-party notices
 
 The binaries of this SDK (out/<configuration>/, plugins/) contain or ship the third-party
 software below, under the licenses that follow. A game built with the SDK that ships these

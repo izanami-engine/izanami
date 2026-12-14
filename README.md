@@ -1,19 +1,19 @@
-# Izanami Engine alpha-1
+# Izanami Engine alpha-2
 
 A lightweight 3D game engine for Windows. Make games with Blueprints, Lua and C++ in one editor, with Vulkan and
-Direct3D 12 rendering and multiplayer built in - all in a 139 MB download.
+Direct3D 12 rendering and multiplayer built in - all in a 159 MB download.
 
 ![The editor with a scene open: a glowing portal between stone arches, with the hierarchy, the inspector and the content browser around it](docs/images/editor-scene.jpg)
 
 <p align="center">
-  <a href="https://github.com/izanami-engine/izanami/releases"><b>Download alpha-1</b></a> ·
+  <a href="https://github.com/izanami-engine/izanami/releases"><b>Download alpha-2</b></a> ·
   <a href="docs/GETTING_STARTED.md">Getting Started</a> ·
   <a href="https://izanami-engine.github.io/izanami/atlas/">Engine Atlas</a> ·
   <a href="#found-a-bug">Report a bug</a>
 </p>
 
 > **This is an alpha.** It's for trying things out and telling us what breaks. The editor stops working after
-> **6 March 2027** - a new alpha will be out before then. Games you package keep working.
+> **15 March 2027** - a new alpha will be out before then. Games you package keep working.
 
 ## Why Izanami?
 
@@ -22,16 +22,17 @@ Direct3D 12 rendering and multiplayer built in - all in a 139 MB download.
 - **One editor for all of it.** Levels, Blueprints, materials, VFX, animation (state machines, blend spaces,
   retargeting), UI, terrain, water and ocean.
 - **Multiplayer from the start.** Replication and RPCs, and a listen server in the editor: press **MP** and a second
-  player joins in its own window. There's a dedicated server build too - it comes into the download in a later alpha.
+  player joins in its own window. Your game gets a dedicated server as well, without a window or a GPU, ready to
+  package for the machine that hosts it.
 - **Vulkan and Direct3D 12,** with temporal upscaling and frame generation.
 - **Games that run on their own.** Build > Package Project makes a standalone game.
 - **Unzip and run.** No installer, no account.
 
 ## Download
 
-Get **IzanamiSDK-alpha-1.zip** (139 MB) from the [Releases](https://github.com/izanami-engine/izanami/releases) page.
+Get **IzanamiSDK-alpha-2.zip** (159 MB) from the [Releases](https://github.com/izanami-engine/izanami/releases) page.
 
-SHA-256: `e8f862395db7f1014957b830bc77132847f189b7e57432fa040ecca700e48098`
+SHA-256: `ee3a6d9d7d910110ad3dae3b6ef51d07624acf6b2743edcea3f6e1a525551d11`
 
 Unzip it anywhere and run `out\release\izanami.exe`.
 
@@ -49,7 +50,9 @@ C++ version - and hit Play. **Help > Getting Started** walks you through the res
 
 - [Getting Started](docs/GETTING_STARTED.md) - setup, templates, Blueprints, Lua, C++ and packaging
 - [Lua API reference](docs/lua_api.md)
-- `samples/Cinder` in the download - a small multiplayer shooter made with C++ and Blueprints
+- [Plugins](docs/PLUGINS.md) - your own C++ plugins
+- [Dedicated server](docs/DEDICATED_SERVER.md) - host your game, package its server
+- `samples/HakaiDemo` in the download - a wall, a pillar and a block that break apart when shot
 
 ## Screenshots
 
