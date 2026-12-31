@@ -1,5 +1,75 @@
 # Changelog
 
+## alpha-3
+
+**UI**
+- UI designer: the preview is drawn by the game's renderer, with hover, pressed, disabled and focus states
+- UI designer: all properties of a widget can be edited; previews can show sample data
+- Lists and grids that create one widget per item, with selection
+- Tabs, page switchers, popups, combo boxes
+- Reusable widgets with parameters
+- Buttons and other widgets run actions without code: open a screen, play an animation, set a value
+- Bindings to Blueprint variables, chosen from a list
+- Text: ellipsis, line limit, vertical alignment, colors, icons and key names inside a text, text styles in the theme
+- Images can fill their area without distortion (image mode Cover)
+- Projects can replace the startup image and the loading screen
+
+**Editor**
+- Content Browser shows thumbnails of materials, meshes, prefabs, Blueprint classes and effects
+- Worlds with streamed cells can be edited like a level: cells load around the camera, edits stay when a cell unloads
+- Profiler with a timeline and a call tree
+- The editor saves a recovery file before it closes after a lost graphics device or a failed hot reload
+- Hot reload during Play keeps the game mode, the players and the selection
+
+**Blueprints and Lua**
+- Blueprint classes declare their own enums and structs; variables can be vectors, colors and arrays
+- Blueprint classes can set properties of C++ components
+- Switch between two loaded levels without a loading screen, from Blueprints, Lua and C++
+- Lua can read and set console variables and spawn prefabs with scripts
+
+**Rendering**
+- Volumetric clouds that cast shadows, weather with rain, snow, wet surfaces, puddles and lightning
+- Forests: trees far away are drawn as impostors, shadows reach past the cascades, plants are culled one by one on the GPU
+- Grass and plants bend away from bodies
+- Meshes blend into the terrain
+- Probe GI: light from local lights, glowing surfaces and the sky
+- Depth of field and contact shadows of the sun
+- Textures stream in per mip level
+- Less ghosting in dark scenes with TAA
+- Effects draw mesh particles with a depth prepass, align them to their velocity and fade them near the camera
+- Less GPU memory for effects that are switched off
+
+**Input and sound**
+- Gamepads: Xbox, PlayStation and others by cable or Bluetooth, with triggers, right stick and vibration
+- Vibration follows the sounds of the game, with a mode for deaf players that includes every sound
+- Aim assist plugin
+- Choice of the sound output device
+- Louder mixes are limited instead of clipping
+
+**Multiplayer**
+- Clients send their input automatically; lost packets no longer swallow short key presses
+- Players who join late get the time of day, the weather and destroyed actors
+- Setting for the input buffer of the server
+
+**Plugins and samples**
+- Gameplay Abilities plugin: abilities, costs, cooldowns, effects and attributes in data files (docs/ABILITIES.html)
+- Plugins can define their own data assets, edited in a form
+- New sample: UiShowcase (start menu, settings, inventory and HUD, docs/UI.html)
+- New sample: AbilitiesDemo (three abilities in the first-person arena)
+
+**Projects and packages**
+- Packages contain no readable project file
+- Loading is faster: files are read once, compiled materials and collision are shared
+
+**Fixes**
+- More than 200 fixes in rendering, physics, animation, saves, networking and the editor
+
+**Known limitations**
+- One local player with a gamepad
+- Popups cannot show fields of the list item they were opened from; their actions can use them
+- PlayStation controllers vibrate in detail only by cable on Windows
+- Clouds, weather and impostors are off until a level uses them
+
 ## alpha-2
 
 **Ray tracing**

@@ -16,7 +16,7 @@ scripts. C++ is optional.
 - **C++:** Visual Studio 2026 (the free Community edition is enough) or the *Build Tools for Visual Studio 2026*
   (the compiler without the IDE), with the workload *Desktop development with C++*, including *C++ CMake tools for
   Windows*. CMake and Ninja come from inside it; nothing else is installed. The compiler, MSVC, must be
-  **v14.52 or newer** - this engine was built with MSVC 19.52.37029 (the v14.52 toolset) - and not newer than the C++ runtime the
+  **v14.52 or newer** - this engine was built with MSVC 19.52.37032 (the v14.52 toolset) - and not newer than the C++ runtime the
   editor runs with (14.52.37029.0). With several MSVC versions installed, the build takes the engine's own,
   else the newest one that fits. A module built with an MSVC outside that range is refused when it loads; the
   message names both versions and what helps.
@@ -54,7 +54,8 @@ With a **First-person** project made as *Blueprint & Lua*:
 4. Press Play again: one hit now takes a target down. Play takes the change along; **Compile** in the Blueprint
    editor's toolbar applies it without playing, and **Save** (Ctrl+S) writes it to the Blueprint's file.
 
-The same editor is where you add nodes: right-click the graph and type what you look for.
+The same editor is where you add nodes: right-click the graph and type what you look for. Drag a wire from a pin to
+empty canvas, and the list shows only what fits it.
 
 ## First steps with Lua
 
@@ -99,7 +100,7 @@ projects share goes into a plugin: `docs\PLUGINS.html`.
 - **Hierarchy** (left): every actor of the level; **Add** places a new one.
 - **Inspector** (right): the selected actor's name, position and components.
 - **Content Browser** (bottom): the project's files - levels, Blueprints, scripts, materials; **New** and
-  **Import** are here.
+  **Import** are here. Ctrl + mouse wheel resizes thumbnails.
 - **Console** (bottom, beside the Content Browser): messages, warnings and errors; the status bar counts them.
 - **Menu bar**: File (levels, project settings, Create C++ Class), Build, Window (every other editor: materials,
   animation, effects, the Script Editor), Help (this page, the keyboard shortcuts).

@@ -27,6 +27,26 @@ In the SDK folder, with your project's path in place of `D:\Games\MyGame\MyGame.
 
 The server and its players have to come from the same SDK: the server turns a player of another build away.
 
+## The rules of the game
+
+The level's GameMode runs on the server as it does when a player hosts. A player who joins gets its controller and its
+pawn at a PlayerStart of the level, or beside it while another player stands there, its respawn rules apply, and its
+Blueprint events run. **Open Level** and **Restart Level** load the level on the server and take every player along. The
+server has no player of its own, so a pawn set to Auto Possess stays without one.
+
+The level needs its World Settings. The server does not start on a level it cannot play; its log says what is missing.
+
+The weather and a running time of day (the sky's `animateInPlay`) go on with the server's ticks. The server sends its
+weather and its hour to the players: a player who joins later takes both after the level loads. Beams and decals that a
+script creates with a lifetime end on the server as well.
+
+The server draws no frames, so what runs once a frame does not run there: a Lua script's or a C++ actor's `Tick` and a
+Blueprint's **Frame Update** event. The rules of the game belong into what runs at the fixed rate on both sides:
+`FixedTick` in Lua and C++, the **Tick** event in a Blueprint.
+
+A project with schema version 1 has no GameMode on the server: each player gets the project's multiplayer pawn body
+instead, and the level stays the one the server started with.
+
 ## Package it
 
 ```powershell

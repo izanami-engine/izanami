@@ -1,19 +1,19 @@
-# Izanami Engine alpha-2
+# Izanami Engine alpha-3
 
 A lightweight 3D game engine for Windows. Make games with Blueprints, Lua and C++ in one editor, with Vulkan and
-Direct3D 12 rendering and multiplayer built in - all in a 159 MB download.
+Direct3D 12 rendering and multiplayer built in - all in a 180 MB download.
 
 ![The editor with a scene open: a glowing portal between stone arches, with the hierarchy, the inspector and the content browser around it](docs/images/editor-scene.jpg)
 
 <p align="center">
-  <a href="https://github.com/izanami-engine/izanami/releases"><b>Download alpha-2</b></a> ·
+  <a href="https://github.com/izanami-engine/izanami/releases"><b>Download alpha-3</b></a> ·
   <a href="docs/GETTING_STARTED.md">Getting Started</a> ·
   <a href="https://izanami-engine.github.io/izanami/atlas/">Engine Atlas</a> ·
   <a href="#found-a-bug">Report a bug</a>
 </p>
 
 > **This is an alpha.** It's for trying things out and telling us what breaks. The editor stops working after
-> **15 March 2027** - a new alpha will be out before then. Games you package keep working.
+> **30 June 2027** - a new alpha will be out before then. Games you package keep working.
 
 ## Why Izanami?
 
@@ -30,9 +30,9 @@ Direct3D 12 rendering and multiplayer built in - all in a 159 MB download.
 
 ## Download
 
-Get **IzanamiSDK-alpha-2.zip** (159 MB) from the [Releases](https://github.com/izanami-engine/izanami/releases) page.
+Get **IzanamiSDK-alpha-3.zip** (180 MB) from the [Releases](https://github.com/izanami-engine/izanami/releases) page.
 
-SHA-256: `ee3a6d9d7d910110ad3dae3b6ef51d07624acf6b2743edcea3f6e1a525551d11`
+SHA-256: `65cc123c5c412cea7b119354b7f908b1c47b7e84575ac86e2d9ae69196ba0d53`
 
 Unzip it anywhere and run `out\release\izanami.exe`.
 
@@ -52,7 +52,11 @@ C++ version - and hit Play. **Help > Getting Started** walks you through the res
 - [Lua API reference](docs/lua_api.md)
 - [Plugins](docs/PLUGINS.md) - your own C++ plugins
 - [Dedicated server](docs/DEDICATED_SERVER.md) - host your game, package its server
-- `samples/HakaiDemo` in the download - a wall, a pillar and a block that break apart when shot
+- [Game UI](docs/UI.md) - menus, lists, bindings and animations
+- [Abilities](docs/ABILITIES.md) - abilities, effects and attributes in data files
+
+The download has three samples in `samples`: `UiShowcase` (start menu, settings, inventory and HUD), `AbilitiesDemo`
+(three abilities in the first-person arena) and `HakaiDemo` (a wall, a pillar and a block that break apart when shot).
 
 ## Screenshots
 
