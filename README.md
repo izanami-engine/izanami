@@ -67,6 +67,15 @@ The Blueprint editor with the first-person template's weapon, and the material e
   <img src="docs/images/editor-material.jpg" width="49%" alt="The material editor: a lava rock material's node graph and its preview on a sphere">
 </p>
 
+Isekai (working title), a first-person roguelike we're making with Izanami. It's in development and planned for Steam:
+
+<p>
+  <img src="docs/images/isekai-ruins.jpg" width="49%" alt="Isekai: a knife swing at stone golems in front of an overgrown aqueduct">
+  <img src="docs/images/isekai-portal.jpg" width="49%" alt="Isekai: a mage with a flame in one hand in front of a glowing portal">
+  <img src="docs/images/isekai-boss.jpg" width="49%" alt="Isekai: a stone guardian with floating hands, the boss of the ruins">
+  <img src="docs/images/isekai-golems.jpg" width="49%" alt="Isekai: a shotgun aimed at two jumping stone golems">
+</p>
+
 Block & Bonk, a block-building game we're making with Izanami in C++. Its source code will come out as a sample:
 
 <p>
